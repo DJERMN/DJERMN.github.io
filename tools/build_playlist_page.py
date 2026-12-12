@@ -40,7 +40,7 @@ from sqlalchemy import select
 REPO_DIR = Path(__file__).resolve().parent.parent  # .../DJERMN.github.io
 DEFAULT_DB = "/Users/bariser/Library/Pioneer/rekordbox/master.db"
 
-SAMPLE_DURATION = 3         # Sekunden
+SAMPLE_DURATION = 6         # Sekunden
 SAMPLE_OFFSET_RATIO = 0.5   # Start in der Songmitte
 
 PLAY_BTN = ('<button class="play-btn" onclick="playPreview(event,this)" aria-label="Vorschau">'
@@ -441,7 +441,7 @@ def generate_sample(src_path, dur_sec, track_id, out_dir: Path):
 
     cmd = ["ffmpeg", "-y", "-v", "error", "-ss", str(start), "-t", str(SAMPLE_DURATION),
            "-i", src_path, "-c:a", "libmp3lame", "-b:a", "128k",
-           "-af", "afade=t=in:d=0.01,afade=t=out:st=2.9:d=0.1", str(out_path)]
+           "-af", f"afade=t=in:d=0.01,afade=t=out:st={SAMPLE_DURATION - 0.1:.1f}:d=0.1", str(out_path)]
     try:
         subprocess.run(cmd, check=True, timeout=15)
         return fname
