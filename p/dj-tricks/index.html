@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJ-Übergangstechniken — Schaubilder</title>
+<style>
+  :root{
+    --bg:#09090b; --card:#18181b; --border:#27272a; --text:#e4e4e7; --muted:#a1a1aa;
+    --amber:#f59e0b; --emerald:#34d399; --pink:#fb7185; --violet:#a78bfa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+  header{padding:clamp(28px,6vw,56px) clamp(16px,5vw,48px) clamp(18px,4vw,32px);border-bottom:1px solid var(--border);background:#0f0f11}
+  header h1{font-size:clamp(1.4rem,5vw,2.2rem);font-weight:800;letter-spacing:-.02em;color:#fff}
+  header p{margin-top:6px;color:var(--muted);font-size:clamp(.78rem,2.5vw,.9rem)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .legend span{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:4px 10px;background:#111114}
+  .dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+  nav{display:flex;gap:6px;overflow-x:auto;padding:14px clamp(16px,5vw,48px);border-bottom:1px solid var(--border);scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:600;border:1px solid var(--border);border-radius:999px;padding:5px 13px;white-space:nowrap;transition:color .15s,border-color .15s}
+  nav a:hover{color:var(--amber);border-color:rgba(251,191,36,.4)}
+  main{max-width:1200px;margin:0 auto;padding:clamp(24px,4vw,44px) clamp(14px,4vw,36px) 60px}
+  section{margin-bottom:44px}
+  section > h2{font-size:clamp(.95rem,3vw,1.15rem);font-weight:700;color:var(--amber);margin-bottom:6px}
+  section > p.sub{color:var(--muted);font-size:.8rem;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
+  .card h3{font-size:.95rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+  .card h3 .badge{font-size:.58rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--violet);border:1px solid rgba(167,139,250,.35);border-radius:999px;padding:2px 7px}
+  .card p{font-size:.78rem;color:var(--muted);line-height:1.55}
+  .diagram{width:100%;height:auto;background:#111114;border:1px solid #232327;border-radius:10px;display:block}
+  .diagram text{font-family:Inter,system-ui,sans-serif}
+  .tip{font-size:.72rem;color:#c4b5fd;background:rgba(167,139,250,.08);border-left:2px solid var(--violet);border-radius:4px;padding:6px 9px}
+  footer{max-width:1200px;margin:0 auto;padding:0 clamp(14px,4vw,36px) 50px;color:#71717a;font-size:.72rem}
+  .note{color:#71717a;font-size:.72rem;margin-bottom:14px}
+  .settings{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+  .settings span{font-size:.66rem;font-weight:600;color:#a1a1aa;background:#0f0f12;border:1px solid #2c2c33;border-radius:6px;padding:3px 7px;white-space:nowrap;line-height:1.3}
+  .settings span b{color:var(--amber);font-weight:700;margin-right:3px}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>DJ-Übergangstechniken — Schaubilder</h1>
+  <p>Die wichtigsten Wechsel von Track A zu Track B, als schematische Timeline dargestellt.</p>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--amber)"></i>Track A (läuft)</span>
+    <span><i class="dot" style="background:var(--emerald)"></i>Track B (neu)</span>
+    <span><i class="dot" style="background:var(--pink)"></i>Drop</span>
+    <span><i class="dot" style="background:var(--violet)"></i>Loop / Wiederholung</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#blend">Nahtlos mischen</a>
+  <a href="#effekt">Effekt-Übergänge</a>
+  <a href="#schnitt">Schnitt-Übergänge</a>
+  <a href="#spannung">Spannung / Aufbau</a>
+  <a href="#werkzeug">Werkzeuge</a>
+</nav>
+
+<main>
+
+<!-- ============ 1. NAHTLOS MISCHEN ============ -->
+<section id="blend">
+  <h2>1. Nahtlos mischen (Blend)</h2>
+  <p class="sub">Beide Tracks laufen eine Zeit lang gleichzeitig — sauber auf Tempo und Phrase.</p>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Long Blend <span class="badge">Beatmatch</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Long Blend: Track A und B überlappen über 16 bis 32 Takte">
+        <rect x="20" y="30" width="400" height="30" rx="4" fill="#f59e0b"/>
+        <rect x="260" y="80" width="320" height="30" rx="4" fill="#34d399"/>
+        <rect x="260" y="30" width="160" height="80" fill="#ffffff" opacity=".10"/>
+        <text x="30" y="50" fill="#1c1917" font-size="12" font-weight="700">A</text>
+        <text x="270" y="100" fill="#052e16" font-size="12" font-weight="700">B</text>
+        <text x="340" y="132" text-anchor="middle" fill="#a1a1aa" font-size="11">16–32 Takte Überlappung</text>
+      </svg>
+      <p>Gleiches BPM, gleiche/benachbarte Tonart (Camelot), 16–32 Takte übereinanderblenden.</p>
+      <div class="settings"><span><b>Dauer</b>16–32 Takte</span><span><b>EQ</b>Bass-Swap</span><span><b>Quantize</b>1 Beat</span><span><b>Phrase</b>8/16 T</span></div>
+    </div>
+
+    <div class="card">
+      <h3>EQ- / Bass-Swap <span class="badge">Mix</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="EQ-Swap: Bass wechselt von Track A zu Track B">
+        <rect x="20" y="26" width="360" height="26" rx="4" fill="#f59e0b"/>
+        <rect x="250" y="74" width="330" height="26" rx="4" fill="#34d399"/>
+        <rect x="20" y="56" width="230" height="9" rx="2" fill="#fbbf24"/>
+        <rect x="310" y="56" width="270" height="9" rx="2" fill="#34d399"/>
+        <text x="26" y="62" fill="#1c1917" font-size="10" font-weight="700">BASS</text>
+        <text x="340" y="132" text-anchor="middle" fill="#a1a1aa" font-size="11">Bass von A raus – Bass von B rein</text>
+      </svg>
+      <p>Die tiefen Frequenzen nacheinander tauschen, damit die Kicks nicht matschen.</p>
+      <div class="settings"><span><b>Low-Shelf</b>~100 Hz</span><span><b>A-Low</b>−∞</span><span><b>B-Low</b>0 dB</span><span><b>Crossfader</b>Mitte</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Filter-Sweep <span class="badge">FX</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Filter-Sweep: Track A blendet per Filter aus, Track B ein">
+        <defs>
+          <linearGradient id="fsA" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#f59e0b" stop-opacity="1"/>
+            <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="fsB" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#34d399" stop-opacity="0"/>
+            <stop offset="1" stop-color="#34d399" stop-opacity="1"/>
+          </linearGradient>
+        </defs>
+        <rect x="20" y="30" width="380" height="30" rx="4" fill="url(#fsA)"/>
+        <rect x="250" y="80" width="330" height="30" rx="4" fill="url(#fsB)"/>
+        <text x="30" y="50" fill="#1c1917" font-size="12" font-weight="700">A</text>
+        <text x="560" y="100" fill="#052e16" font-size="12" font-weight="700">B</text>
+        <text x="330" y="132" text-anchor="middle" fill="#a1a1aa" font-size="11">High-/Low-Pass-Filter über A → B einblenden</text>
+      </svg>
+      <p>Filter über den alten Track fahren und den neuen mit demselben Filter einblenden.</p>
+      <div class="settings"><span><b>A</b>HPF 20 Hz→1–2 kHz</span><span><b>B</b>LPF 500 Hz→20 kHz</span><span><b>Resonanz</b>20–40%</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Half-Time / Double-Time <span class="badge">Tempo</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Half-Time / Double-Time: Tempo halbieren oder verdoppeln">
+        <rect x="20" y="34" width="210" height="28" rx="4" fill="#f59e0b"/>
+        <text x="30" y="53" fill="#1c1917" font-size="11" font-weight="700">A · 128 BPM</text>
+        <path d="M245 48 H295" stroke="#a1a1aa" stroke-width="2"/>
+        <polygon points="295,43 305,48 295,53" fill="#a1a1aa"/>
+        <rect x="320" y="24" width="150" height="22" rx="4" fill="#34d399"/>
+        <text x="330" y="40" fill="#052e16" font-size="10" font-weight="700">B · 64 BPM (half)</text>
+        <rect x="320" y="56" width="75" height="22" rx="4" fill="#34d399"/>
+        <rect x="400" y="56" width="75" height="22" rx="4" fill="#34d399" opacity=".75"/>
+        <rect x="480" y="56" width="75" height="22" rx="4" fill="#34d399" opacity=".5"/>
+        <text x="330" y="72" fill="#052e16" font-size="10" font-weight="700">B · 174 BPM (double)</text>
+        <text x="320" y="112" text-anchor="middle" fill="#a1a1aa" font-size="11">Tempo × ½ oder × 2 für Genre-Wechsel (Trap / DnB)</text>
+      </svg>
+      <p>Gleicher Song, doppeltes/halbes Raster — so passt z. B. 128er-House zu 174er-DnB.</p>
+      <div class="settings"><span><b>Ratio</b>½ oder ×2</span><span><b>Beatgrid</b>halb/doppelt</span><span><b>Key</b>bleibt</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 2. EFFEKT-ÜBERGÄNGE ============ -->
+<section id="effekt">
+  <h2>2. Effekt-Übergänge</h2>
+  <p class="sub">Der alte Track wird nicht überblendet, sondern mit einem Effekt „abgeräumt".</p>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Echo Out / Delay Out <span class="badge">FX</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Echo Out: Track A endet in ausklingenden Echos">
+        <rect x="20" y="42" width="300" height="28" rx="4" fill="#f59e0b"/>
+        <rect x="326" y="42" width="82" height="28" rx="4" fill="#f59e0b" opacity=".62"/>
+        <rect x="414" y="42" width="62" height="28" rx="4" fill="#f59e0b" opacity=".42"/>
+        <rect x="482" y="42" width="46" height="28" rx="4" fill="#f59e0b" opacity=".26"/>
+        <rect x="534" y="42" width="38" height="28" rx="4" fill="#f59e0b" opacity=".14"/>
+        <text x="30" y="62" fill="#1c1917" font-size="12" font-weight="700">A</text>
+        <rect x="326" y="84" width="254" height="22" rx="4" fill="#34d399"/>
+        <text x="336" y="100" fill="#052e16" font-size="11" font-weight="700">B</text>
+        <text x="330" y="130" text-anchor="middle" fill="#a1a1aa" font-size="11">Echo / Delay-Tail von A – B startet frei</text>
+      </svg>
+      <p>Track A mit Echo/Delay ausklingen lassen, während B auf einem freien Beat startet.</p>
+      <div class="settings"><span><b>Delay</b>¼ (½ / 1 Beat)</span><span><b>Feedback</b>40–60%</span><span><b>Dry/Wet</b>40→100%</span><span><b>Cut</b>auf Beatwand</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Reverb / Dub Out <span class="badge">FX</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Reverb Out: Track A versinkt im Hall">
+        <defs>
+          <linearGradient id="rvA" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#f59e0b" stop-opacity="1"/>
+            <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect x="20" y="40" width="340" height="28" rx="4" fill="url(#rvA)"/>
+        <circle cx="380" cy="54" r="4" fill="#f59e0b" opacity=".55"/>
+        <circle cx="410" cy="54" r="3" fill="#f59e0b" opacity=".4"/>
+        <circle cx="436" cy="54" r="2.5" fill="#f59e0b" opacity=".28"/>
+        <circle cx="458" cy="54" r="2" fill="#f59e0b" opacity=".16"/>
+        <rect x="380" y="84" width="200" height="24" rx="4" fill="#34d399"/>
+        <text x="392" y="100" fill="#052e16" font-size="11" font-weight="700">B</text>
+        <text x="330" y="132" text-anchor="middle" fill="#a1a1aa" font-size="11">A wird in Hall versenkt → „Dub out"</text>
+      </svg>
+      <p>Track A in Reverb „versenken", dann harter Cut auf B.</p>
+      <div class="settings"><span><b>Hall</b>40–60%</span><span><b>Decay</b>1–2 s</span><span><b>Dry/Wet</b>30→100%</span><span><b>Cut</b>kurz danach</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Loop-Roll / Beat-Repeat <span class="badge">FX</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Loop-Roll: kurze Loops werden immer kürzer">
+        <rect x="20" y="40" width="200" height="28" rx="4" fill="#f59e0b"/>
+        <rect x="226" y="40" width="70" height="28" rx="4" fill="#a78bfa"/>
+        <rect x="302" y="40" width="46" height="28" rx="4" fill="#a78bfa" opacity=".8"/>
+        <rect x="354" y="40" width="30" height="28" rx="4" fill="#a78bfa" opacity=".65"/>
+        <rect x="390" y="40" width="20" height="28" rx="4" fill="#a78bfa" opacity=".5"/>
+        <rect x="416" y="40" width="14" height="28" rx="4" fill="#a78bfa" opacity=".35"/>
+        <text x="30" y="60" fill="#1c1917" font-size="12" font-weight="700">A</text>
+        <rect x="250" y="84" width="330" height="24" rx="4" fill="#34d399"/>
+        <text x="260" y="100" fill="#052e16" font-size="11" font-weight="700">B</text>
+        <text x="340" y="132" text-anchor="middle" fill="#a1a1aa" font-size="11">1/4 → 1/8 → 1/16-Takt-Loop als Auflösung</text>
+      </svg>
+      <p>Kurze Loops immer enger wiederholen (Gate/Roll/Stutter), dann in B wechseln.</p>
+      <div class="settings"><span><b>Loop</b>¼ → ⅛ → 1/16</span><span><b>Quantize</b>¼ Beat</span><span><b>Mode</b>Roll/Gate</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Backspin / Brake <span class="badge">Stop</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Backspin: Track A wird abruptly gestoppt">
+        <rect x="20" y="40" width="250" height="28" rx="4" fill="#f59e0b"/>
+        <text x="30" y="60" fill="#1c1917" font-size="12" font-weight="700">A</text>
+        <path d="M278 44 a14 14 0 1 1 10 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+        <polygon points="278,38 290,44 278,50" fill="#fbbf24"/>
+        <line x1="310" y1="20" x2="310" y2="110" stroke="#71717a" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <rect x="320" y="40" width="260" height="28" rx="4" fill="#34d399"/>
+        <text x="330" y="60" fill="#052e16" font-size="12" font-weight="700">B</text>
+        <text x="360" y="132" text-anchor="middle" fill="#a1a1aa" font-size="11">A stoppt mit Backspin / Vinyl-Brake</text>
+      </svg>
+      <p>Track A mit Backspin oder Vinyl-Bremse abrupt stoppen, B startet sofort.</p>
+      <div class="settings"><span><b>Backspin</b>½–1 Takt</span><span><b>Effekt</b>Break</span><span><b>Start B</b>auf 1</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 3. SCHNITT-ÜBERGÄNGE ============ -->
+<section id="schnitt">
+  <h2>3. Schnitt-Übergänge</h2>
+  <p class="sub">Kein Überblenden — es wird auf den Beat geschnitten.</p>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Hard Cut <span class="badge">Cut</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Hard Cut: harter Schnitt auf den Beat">
+        <rect x="20" y="40" width="280" height="28" rx="4" fill="#f59e0b"/>
+        <text x="30" y="60" fill="#1c1917" font-size="12" font-weight="700">A</text>
+        <line x1="305" y1="18" x2="305" y2="112" stroke="#e4e4e7" stroke-width="2"/>
+        <rect x="305" y="40" width="275" height="28" rx="4" fill="#34d399"/>
+        <text x="315" y="60" fill="#052e16" font-size="12" font-weight="700">B</text>
+        <text x="300" y="132" text-anchor="middle" fill="#a1a1aa" font-size="11">Haarscharf auf dem Beat geschnitten</text>
+      </svg>
+      <p>Beide Tracks genau auf der „1" schneiden — kein Fade dazwischen.</p>
+      <div class="settings"><span><b>Cut</b>auf die 1</span><span><b>Quantize</b>1 Beat</span><span><b>Fade</b>0 ms</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Drop-Swap <span class="badge">Cut</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Drop-Swap: Drop von A geht direkt in Drop von B">
+        <rect x="20" y="40" width="250" height="28" rx="4" fill="#f59e0b"/>
+        <rect x="250" y="40" width="60" height="28" rx="4" fill="#fb7185"/>
+        <text x="262" y="60" fill="#1c1917" font-size="11" font-weight="700">DROP</text>
+        <rect x="310" y="40" width="60" height="28" rx="4" fill="#fb7185"/>
+        <text x="322" y="60" fill="#1c1917" font-size="11" font-weight="700">DROP</text>
+        <rect x="370" y="40" width="210" height="28" rx="4" fill="#34d399"/>
+        <text x="380" y="60" fill="#052e16" font-size="12" font-weight="700">B</text>
+        <text x="300" y="132" text-anchor="middle" fill="#a1a1aa" font-size="11">Drop A → direkt Drop B</text>
+      </svg>
+      <p>Drop von Track 1 endet, im selben Moment läuft der Drop von Track 2 los.</p>
+      <div class="settings"><span><b>Cut</b>bei Phrase 8/16 T</span><span><b>Ziel</b>Drop-Anfang</span><span><b>Quantize</b>1 Beat</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Double Drop <span class="badge">Cut</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Double Drop: beide Drops gleichzeitig">
+        <rect x="20" y="26" width="250" height="26" rx="4" fill="#f59e0b"/>
+        <rect x="250" y="26" width="80" height="26" rx="4" fill="#fb7185"/>
+        <text x="262" y="45" fill="#1c1917" font-size="11" font-weight="700">DROP A</text>
+        <rect x="20" y="80" width="250" height="26" rx="4" fill="#34d399" opacity=".55"/>
+        <rect x="250" y="80" width="80" height="26" rx="4" fill="#fb7185"/>
+        <text x="262" y="99" fill="#1c1917" font-size="11" font-weight="700">DROP B</text>
+        <text x="300" y="132" text-anchor="middle" fill="#a1a1aa" font-size="11">Beide Drops gleichzeitig (Key + BPM müssen passen)</text>
+      </svg>
+      <p>Zwei Drops gleichzeitig — maximaler Impact, braucht verwandte Tonart/Tempo.</p>
+      <div class="settings"><span><b>Key</b>gleich/benachbart</span><span><b>BPM</b>gleich</span><span><b>Start</b>Takt 1 beide</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Acapella-Overlay / Mashup <span class="badge">Mix</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Acapella über Instrumental">
+        <rect x="20" y="30" width="360" height="26" rx="4" fill="#f59e0b"/>
+        <text x="30" y="48" fill="#1c1917" font-size="11" font-weight="700">A · Beat / Instrumental</text>
+        <path d="M30 92 q14 -18 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+        <text x="30" y="122" fill="#a1a1aa" font-size="11">B · Acapella (Vocal)</text>
+      </svg>
+      <p>Vocal von Track X über das Instrumental/den Beat von Track Y legen (oder fertigen Mashup spielen).</p>
+      <div class="settings"><span><b>Acapella</b>HPF 200–300 Hz</span><span><b>Beat</b>Low/Mid</span><span><b>Key</b>gleich</span><span><b>BPM</b>match</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Drop-Out / 1-Takt-Stille <span class="badge">Cut</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Drop-Out: kurze Stille vor dem Drop">
+        <rect x="20" y="40" width="230" height="28" rx="4" fill="#f59e0b"/>
+        <text x="30" y="60" fill="#1c1917" font-size="12" font-weight="700">A</text>
+        <rect x="250" y="40" width="70" height="28" fill="none" stroke="#71717a" stroke-dasharray="4 4"/>
+        <text x="285" y="60" text-anchor="middle" fill="#71717a" font-size="10">STILLE</text>
+        <rect x="320" y="40" width="260" height="28" rx="4" fill="#fb7185"/>
+        <text x="330" y="60" fill="#1c1917" font-size="12" font-weight="700">DROP B</text>
+        <text x="300" y="132" text-anchor="middle" fill="#a1a1aa" font-size="11">Kurze Pause als „Atemholer" vor dem Drop</text>
+      </svg>
+      <p>Kurze Stille (1 Takt bis 1 Phrase), dann knallt der Drop von B.</p>
+      <div class="settings"><span><b>Stille</b>½–1 Takt</span><span><b>Effekt</b>keiner</span><span><b>Ziel</b>Drop auf 1</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 4. SPANNUNG / AUFBAU ============ -->
+<section id="spannung">
+  <h2>4. Spannung / Set-Aufbau</h2>
+  <p class="sub">Die „Cliffhanger"-Familie: Spannung aufbauen und dann auflösen.</p>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Cliffhanger / Hook-Loop <span class="badge">Signatur</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Cliffhanger: Hook wird geloopt, dann Cut auf Drop von Track B">
+        <rect x="20" y="40" width="120" height="28" rx="4" fill="#f59e0b"/>
+        <text x="30" y="60" fill="#1c1917" font-size="12" font-weight="700">A</text>
+        <rect x="150" y="40" width="60" height="28" rx="4" fill="#fb7185"/>
+        <text x="162" y="60" fill="#1c1917" font-size="11" font-weight="700">DROP</text>
+        <rect x="220" y="40" width="64" height="28" rx="4" fill="#a78bfa"/>
+        <rect x="288" y="40" width="64" height="28" rx="4" fill="#a78bfa"/>
+        <rect x="356" y="40" width="64" height="28" rx="4" fill="#a78bfa"/>
+        <text x="284" y="60" text-anchor="middle" fill="#1e1b4b" font-size="10" font-weight="700">HOOK ×3</text>
+        <rect x="420" y="40" width="150" height="28" rx="4" fill="#fb7185"/>
+        <text x="432" y="60" fill="#1c1917" font-size="11" font-weight="700">DROP B</text>
+        <path d="M500 84 h20" stroke="#a1a1aa" stroke-width="2"/>
+        <text x="470" y="104" text-anchor="middle" fill="#a1a1aa" font-size="11">Cut auf Cue D</text>
+        <text x="300" y="132" text-anchor="middle" fill="#a1a1aa" font-size="11">Hook 8–16 Takte loopen → dann Drop von Track 3</text>
+      </svg>
+      <p>Drop A → Hook loopen (8–16 Takte) → Cut auf den Drop von Track 3. Loopbar statt Build-up.</p>
+      <div class="settings"><span><b>Loop</b>8–16 Takte</span><span><b>Loop-In</b>Cue B</span><span><b>Cut</b>Cue D (Drop)</span><span><b>Quantize</b>1 Beat</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Riser + Cut <span class="badge">Build</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Riser: Spannung baut sich auf, dann Cut auf Drop B">
+        <rect x="20" y="40" width="160" height="28" rx="4" fill="#f59e0b"/>
+        <text x="30" y="60" fill="#1c1917" font-size="12" font-weight="700">A</text>
+        <polygon points="180,40 360,26 360,82 180,68" fill="#a78bfa" opacity=".85"/>
+        <text x="250" y="62" fill="#1e1b4b" font-size="11" font-weight="700">RISER / BUILD</text>
+        <rect x="360" y="40" width="210" height="28" rx="4" fill="#fb7185"/>
+        <text x="372" y="60" fill="#1c1917" font-size="12" font-weight="700">DROP B</text>
+        <text x="300" y="132" text-anchor="middle" fill="#a1a1aa" font-size="11">Riser / Build-up → Cut auf den nächsten Drop</text>
+      </svg>
+      <p>Riser oder Snare-Roll aufbauen, dann Cut in den Drop von B.</p>
+      <div class="settings"><span><b>Riser</b>8–16 Takte</span><span><b>Roll</b>¼ → 1/16</span><span><b>Cut</b>auf Drop (Cue D)</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Build-up-Kette <span class="badge">Build</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Build-up-Kette: Drop, Build, Drop">
+        <rect x="20" y="40" width="100" height="28" rx="4" fill="#fb7185"/>
+        <text x="32" y="60" fill="#1c1917" font-size="10" font-weight="700">DROP 1</text>
+        <polygon points="120,54 200,40 200,68" fill="#a78bfa"/>
+        <rect x="200" y="40" width="80" height="28" rx="4" fill="#a78bfa"/>
+        <text x="210" y="60" fill="#1e1b4b" font-size="10" font-weight="700">BUILD</text>
+        <rect x="280" y="40" width="100" height="28" rx="4" fill="#fb7185"/>
+        <text x="292" y="60" fill="#1c1917" font-size="10" font-weight="700">DROP 2</text>
+        <rect x="380" y="40" width="190" height="28" rx="4" fill="#34d399" opacity=".6"/>
+        <text x="390" y="60" fill="#052e16" font-size="11" font-weight="700">Track 3</text>
+        <text x="300" y="132" text-anchor="middle" fill="#a1a1aa" font-size="11">Drop → Build → Drop (klassisch in Bass Music)</text>
+      </svg>
+      <p>Die „Kette": jeder Drop wird von einem Build-up eingeleitet.</p>
+      <div class="settings"><span><b>Build</b>16–32 Takte</span><span><b>Drop</b>8–16 Takte</span><span><b>Phrase</b>8/16 T</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 5. WERKZEUGE ============ -->
+<section id="werkzeug">
+  <h2>5. Werkzeuge / Cue-Technik</h2>
+  <p class="sub">Nicht der Übergang selbst, sondern was ihn erst kontrollierbar macht.</p>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Cue-Points A–H <span class="badge">Cues</span></h3>
+      <svg class="diagram" viewBox="0 0 600 160" role="img" aria-label="Cue-Points: A First Beat, B Loop In, C Vocal, D Drop, E Breakdown, F Special, G Outro, H Loop Out">
+        <rect x="20" y="66" width="560" height="30" rx="4" fill="#f59e0b"/>
+        <g font-size="11" font-weight="700" fill="#e4e4e7" text-anchor="middle">
+          <line x1="50" y1="66" x2="50" y2="46" stroke="#e4e4e7"/><circle cx="50" cy="46" r="11" fill="#e4e4e7"/><text x="50" y="50" fill="#09090b">A</text>
+          <line x1="140" y1="66" x2="140" y2="46" stroke="#e4e4e7"/><circle cx="140" cy="46" r="11" fill="#e4e4e7"/><text x="140" y="50" fill="#09090b">B</text>
+          <line x1="230" y1="66" x2="230" y2="46" stroke="#e4e4e7"/><circle cx="230" cy="46" r="11" fill="#e4e4e7"/><text x="230" y="50" fill="#09090b">C</text>
+          <line x1="330" y1="66" x2="330" y2="46" stroke="#fb7185"/><circle cx="330" cy="46" r="11" fill="#fb7185"/><text x="330" y="50" fill="#1c1917">D</text>
+          <line x1="430" y1="66" x2="430" y2="46" stroke="#e4e4e7"/><circle cx="430" cy="46" r="11" fill="#e4e4e7"/><text x="430" y="50" fill="#09090b">E</text>
+          <line x1="490" y1="66" x2="490" y2="46" stroke="#e4e4e7"/><circle cx="490" cy="46" r="11" fill="#e4e4e7"/><text x="490" y="50" fill="#09090b">F</text>
+          <line x1="530" y1="66" x2="530" y2="46" stroke="#e4e4e7"/><circle cx="530" cy="46" r="11" fill="#e4e4e7"/><text x="530" y="50" fill="#09090b">G</text>
+          <line x1="566" y1="66" x2="566" y2="46" stroke="#e4e4e7"/><circle cx="566" cy="46" r="11" fill="#e4e4e7"/><text x="566" y="50" fill="#09090b">H</text>
+        </g>
+        <text x="300" y="128" text-anchor="middle" fill="#a1a1aa" font-size="11">A First Beat · B Loop In · C Vocal/Buildup · D Drop · E Breakdown · F Special · G Outro · H Loop Out</text>
+      </svg>
+      <p>Feste Marker pro Track: sofort in Intro, Vocal, Drop oder Outro springen (Hot-Cue-Jumps / Tone-Play).</p>
+      <div class="settings"><span><b>Quantize</b>1 Beat</span><span><b>Cues</b>A–H</span><span><b>A</b>First Beat</span><span><b>D</b>Drop</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Harmonic Mixing (Camelot) <span class="badge">Key</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Camelot-Rad: gleiche oder benachbarte Tonart">
+        <circle cx="300" cy="70" r="48" fill="none" stroke="#3f3f46" stroke-width="6"/>
+        <text x="300" y="56" text-anchor="middle" fill="#fbbf24" font-size="16" font-weight="800">8A</text>
+        <text x="300" y="82" text-anchor="middle" fill="#a1a1aa" font-size="9">7A · 9A · 8B</text>
+        <text x="300" y="126" text-anchor="middle" fill="#a1a1aa" font-size="11">Gleiche Zahl (± 1) oder Buchstabe wechseln</text>
+      </svg>
+      <p>Benachbarte Keys wählen: gleiche Zahl (7A↔8A) oder gleiche Zahl als B (8A↔8B) — klingt harmonisch.</p>
+      <div class="settings"><span><b>Regel</b>±1 Zahl</span><span><b>oder</b>A↔B</span><span><b>Bsp</b>8A→8B/7A/9A</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Transition-Edit / Drum-Intro <span class="badge">Edit</span></h3>
+      <svg class="diagram" viewBox="0 0 600 140" role="img" aria-label="Transition-Edit: vorbereiteter Übergang mit Tempo-Wechsel">
+        <rect x="20" y="30" width="200" height="24" rx="4" fill="#f59e0b"/>
+        <text x="30" y="46" fill="#1c1917" font-size="10" font-weight="700">A · 100 BPM</text>
+        <rect x="220" y="30" width="150" height="24" rx="4" fill="#a78bfa"/>
+        <text x="230" y="46" fill="#1e1b4b" font-size="10" font-weight="700">EDIT · 100→128</text>
+        <rect x="370" y="30" width="210" height="24" rx="4" fill="#34d399"/>
+        <text x="380" y="46" fill="#052e16" font-size="10" font-weight="700">B · 128 BPM</text>
+        <rect x="220" y="74" width="150" height="24" rx="4" fill="#a78bfa" opacity=".5"/>
+        <text x="230" y="90" fill="#1e1b4b" font-size="10" font-weight="700">Drum-Intro</text>
+        <text x="300" y="130" text-anchor="middle" fill="#a1a1aa" font-size="11">Vorbereitete Edits überbrücken BPM-Lücken</text>
+      </svg>
+      <p>Vorbereitete Edits („101→126 Transition") oder Drum-Intros überspringen BPM-Wechsel.</p>
+      <div class="settings"><span><b>Edit</b>8–16 Takte</span><span><b>BPM</b>100→128 (+28%)</span><span><b>Drum-Intro</b>8 Takte</span></div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Schematische Darstellung der in <code>concepts/dj-uebergangstechniken</code> gesammelten Techniken — kein echtes Audio. Faustregel: Key + Tempo + Phrase (8/16/32 Takte) müssen stimmen.
+</footer>
+
+</body>
+</html>
